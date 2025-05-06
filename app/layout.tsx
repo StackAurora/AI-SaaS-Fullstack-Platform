@@ -13,3 +13,18 @@ export const metadata: Metadata = {
   title: "Prometheus AI",
   description: "An AI platform.",
 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <ClerkProvider>
+      <html lang="en">
+        <body className={inter.className}>
+          <ModalProvider />
+          <ToasterProvider />
+          <CrispProvider />
+          {children}
+        </body>
+      </html>
+    </ClerkProvider>
+  );
+}
