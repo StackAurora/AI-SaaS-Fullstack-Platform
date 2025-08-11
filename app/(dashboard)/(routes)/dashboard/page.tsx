@@ -29,3 +29,33 @@ const tools = [
 		href: "/music",
 	},
 	{
+		label: "Image Generation",
+		icon: ImageIcon,
+		color: "text-pink-700",
+		bgColor: "bg-pink-700/10",
+		href: "/image",
+	},
+	{
+		label: "Video Generation",
+		icon: VideoIcon,
+		color: "text-orange-700",
+		bgColor: "bg-orange-700/10",
+		href: "/video",
+	},
+	{
+		label: "Code Generation",
+		icon: Code,
+		color: "text-green-700",
+		bgColor: "bg-green-700/10",
+		href: "/code",
+	},
+];
+
+const DashboardPage = () => {
+	const router = useRouter();
+
+	return (
+		<div>
+			<div className="mb-8 space-y-4">
+				<h2 className="text-2xl md:text-4xl font-bold text-center">
+					Explore the power of AI
