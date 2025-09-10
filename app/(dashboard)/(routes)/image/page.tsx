@@ -142,3 +142,31 @@ const ImagePage = () => {
           </Form>
         </div>
         <div className="space-y-4 mt-4">
+          {isLoading && (
+            <div className="p-20">
+              <Loader />
+            </div>
+          )}
+          {images.length === 0 && !isLoading && <Empty label="Start typing to generate images." />}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-8">
+            {images.map((image, index) => (
+              <Card key={index} className="rounded-lg overflow-hidden">
+                <div className="relative aspect-square">
+                  <Image src={image} fill alt="image" />
+                </div>
+                <CardFooter className="p-2">
+                  <Button onClick={() => window.open(image)} variant="secondary" className="w-full">
+                    <Download className="h-4 w-4" />
+                    Download
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ImagePage;
