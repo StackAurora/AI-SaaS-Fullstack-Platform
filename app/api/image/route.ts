@@ -29,3 +29,33 @@ export async function POST(req: Request) {
     }
 
     if (!amount) {
+      return new NextResponse("Missing amount", { status: 400 });
+    }
+
+    if (!resolution) {
+      return new NextResponse("Missing resolution", { status: 400 });
+    }
+
+    const isAllowed = await checkApiLimit();
+    const isPro = await checkSubscription();
+
+    if (!isAllowed && !isPro) {
+      return new NextResponse("API Limit Exceeded", { status: 403 });
+    }
+
+    const response = await openAi.createImage({
+      prompt,
+      n: parseInt(amount, 10),
+      size: resolution,
+    });
+
+    if (!isPro) {
+      await increaseApiLimit();
+    }
+
+    return NextResponse.json(response.data.data, { status: 200 });
+  } catch (error) {
+    console.log("[CONVERSATION_ERROR]", error);
+    return new NextResponse("Internal Server Error", { status: 500 });
+  }
+}
